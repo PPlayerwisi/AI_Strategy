@@ -46,7 +46,7 @@
     "is_registered": 1,
     "password_hash": "1d0a1f586b11942792b7a62f109d0c464910f34229ce749ab81b218d60ad21f7",
     "lang": "en",
-    "matches": 5,
+    "matches": 6,
     "wins": 1
   },
   "kov": {
@@ -80,5 +80,13 @@
     ],
     "prev_winrate": 0.0,
     "created_generations": []
+  },
+  "Commander_863": {
+    "username": "Commander_863",
+    "is_registered": 0,
+    "base_rating": 10.0,
+    "matches": 0,
+    "wins": 0,
+    "lang": "en"
   }
 }
