@@ -2088,7 +2088,7 @@ def api_action(payload: ActionPayload):
         rm = RoomManager.rooms[rid]
         if rm.status != "playing" or not rm.session:
             return RoomManager.build_user_state(uname, lang=lang)
-        my_slot = next((s for s in rm.slots if s["kind"] == "human" and s["username"] == username), None)
+        my_slot = next((s for s in rm.slots if s["kind"] == "human" and s["username"] == uname), None)
         my_faction = my_slot["faction"] if my_slot else 2
         st = rm.session.apply_player_action(
             faction=my_faction,
