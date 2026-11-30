@@ -88,5 +88,21 @@
     "matches": 0,
     "wins": 0,
     "lang": "en"
+  },
+  "Commander_900": {
+    "username": "Commander_900",
+    "is_registered": 0,
+    "base_rating": 10.0,
+    "matches": 1,
+    "wins": 0,
+    "lang": "en"
+  },
+  "Commander_899": {
+    "username": "Commander_899",
+    "is_registered": 0,
+    "base_rating": 10.0,
+    "matches": 0,
+    "wins": 0,
+    "lang": "en"
   }
 }
