@@ -1,19 +1,19 @@
 {
   "Danulo": {
-    "matches_played": 16,
-    "f1_wins": 8,
+    "matches_played": 17,
+    "f1_wins": 9,
     "f2_wins": 8,
-    "f1_rating_anchor": 59.84,
-    "f2_rating_anchor": 59.84,
+    "f1_rating_anchor": 54.38,
+    "f2_rating_anchor": 60.46,
     "skip_evo_wait": true,
     "step_delay": 0.5
   },
   "_global": {
-    "matches_played": 16,
-    "f1_wins": 8,
+    "matches_played": 17,
+    "f1_wins": 9,
     "f2_wins": 8,
-    "f1_rating_anchor": 59.84,
-    "f2_rating_anchor": 59.84,
+    "f1_rating_anchor": 54.38,
+    "f2_rating_anchor": 60.46,
     "skip_evo_wait": true,
     "step_delay": 0.5
   }
