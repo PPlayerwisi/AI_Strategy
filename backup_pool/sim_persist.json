@@ -4,7 +4,7 @@
     "f1_wins": 11,
     "f2_wins": 8,
     "f1_rating_anchor": 83.16,
-    "f2_rating_anchor": 100.0,
+    "f2_rating_anchor": 69.31,
     "skip_evo_wait": true,
     "step_delay": 0.5
   },
@@ -13,7 +13,7 @@
     "f1_wins": 11,
     "f2_wins": 8,
     "f1_rating_anchor": 83.16,
-    "f2_rating_anchor": 100.0,
+    "f2_rating_anchor": 69.31,
     "skip_evo_wait": true,
     "step_delay": 0.5
   }
