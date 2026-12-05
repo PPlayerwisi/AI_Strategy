@@ -3,8 +3,8 @@
     "matches_played": 15,
     "f1_wins": 7,
     "f2_wins": 8,
-    "f1_rating_anchor": 54.38,
-    "f2_rating_anchor": 45.43,
+    "f1_rating_anchor": 83.16,
+    "f2_rating_anchor": 83.16,
     "skip_evo_wait": true,
     "step_delay": 0.5
   },
@@ -12,8 +12,8 @@
     "matches_played": 15,
     "f1_wins": 7,
     "f2_wins": 8,
-    "f1_rating_anchor": 54.38,
-    "f2_rating_anchor": 45.43,
+    "f1_rating_anchor": 83.16,
+    "f2_rating_anchor": 83.16,
     "skip_evo_wait": true,
     "step_delay": 0.5
   }
