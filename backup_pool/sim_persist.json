@@ -1,7 +1,7 @@
 {
   "Danulo": {
-    "matches_played": 21,
-    "f1_wins": 13,
+    "matches_played": 22,
+    "f1_wins": 14,
     "f2_wins": 8,
     "f1_rating_anchor": 67.17,
     "f2_rating_anchor": 83.16,
@@ -9,8 +9,8 @@
     "step_delay": 0.5
   },
   "_global": {
-    "matches_played": 21,
-    "f1_wins": 13,
+    "matches_played": 22,
+    "f1_wins": 14,
     "f2_wins": 8,
     "f1_rating_anchor": 67.17,
     "f2_rating_anchor": 83.16,
