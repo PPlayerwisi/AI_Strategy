@@ -1040,6 +1040,15 @@
       "origin": "player:AI_Sim",
       "doctrine_alignment": 91.62,
       "created_at": 1797594569
+    },
+    {
+      "gen_id": "gen_evo_127_1797594582",
+      "label": "Gen-127-H (AI_Sim)",
+      "filename": "generation_human_127_85.zip",
+      "rating": 85.08,
+      "origin": "player:AI_Sim",
+      "doctrine_alignment": 92.14,
+      "created_at": 1797594582
     }
   ]
 }
