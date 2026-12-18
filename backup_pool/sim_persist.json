@@ -9,11 +9,11 @@
     "step_delay": 0.5
   },
   "_global": {
-    "matches_played": 39,
+    "matches_played": 40,
     "f1_wins": 26,
-    "f2_wins": 13,
-    "f1_rating_anchor": 15.0,
-    "f2_rating_anchor": 99.0,
+    "f2_wins": 14,
+    "f1_rating_anchor": 14.0,
+    "f2_rating_anchor": 97.02,
     "skip_evo_wait": false,
     "step_delay": 0.5
   },
@@ -27,11 +27,11 @@
     "step_delay": 0.5
   },
   "Commander_100": {
-    "matches_played": 39,
+    "matches_played": 40,
     "f1_wins": 26,
-    "f2_wins": 13,
-    "f1_rating_anchor": 15.0,
-    "f2_rating_anchor": 99.0,
+    "f2_wins": 14,
+    "f1_rating_anchor": 14.0,
+    "f2_rating_anchor": 97.02,
     "skip_evo_wait": false,
     "step_delay": 0.5
   }
