@@ -817,15 +817,6 @@
       "created_at": 1793889163
     },
     {
-      "gen_id": "gen_evo_102_1794571723",
-      "label": "Gen-102-H (kov)",
-      "filename": "generation_human_102_54.zip",
-      "rating": 54.38,
-      "origin": "player:kov",
-      "doctrine_alignment": 100.0,
-      "created_at": 1794571723
-    },
-    {
       "gen_id": "gen_evo_103_1794571723",
       "label": "Gen-102-H (kov)",
       "filename": "generation_human_102_54.zip",
@@ -1256,6 +1247,15 @@
       "origin": "player:AI_Sim",
       "doctrine_alignment": 92.16,
       "created_at": 1797599442
+    },
+    {
+      "gen_id": "gen_evo_151_1797599472",
+      "label": "Gen-151-H (AI_Sim)",
+      "filename": "generation_human_151_56.zip",
+      "rating": 56.15,
+      "origin": "player:AI_Sim",
+      "doctrine_alignment": 92.52,
+      "created_at": 1797599472
     }
   ]
 }
