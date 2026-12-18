@@ -112,5 +112,13 @@
     "matches": 0,
     "wins": 0,
     "lang": "en"
+  },
+  "Commander_100": {
+    "username": "Commander_100",
+    "is_registered": 0,
+    "base_rating": 10.0,
+    "matches": 0,
+    "wins": 0,
+    "lang": "en"
   }
 }
