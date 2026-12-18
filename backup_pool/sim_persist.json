@@ -9,8 +9,8 @@
     "step_delay": 0.5
   },
   "_global": {
-    "matches_played": 425,
-    "f1_wins": 290,
+    "matches_played": 426,
+    "f1_wins": 291,
     "f2_wins": 135,
     "f1_rating_anchor": 15.0,
     "f2_rating_anchor": 99.0,
@@ -27,8 +27,8 @@
     "step_delay": 0.5
   },
   "Commander_100": {
-    "matches_played": 425,
-    "f1_wins": 290,
+    "matches_played": 426,
+    "f1_wins": 291,
     "f2_wins": 135,
     "f1_rating_anchor": 15.0,
     "f2_rating_anchor": 99.0,
