@@ -1139,6 +1139,15 @@
       "origin": "player:AI_Sim",
       "doctrine_alignment": 92.12,
       "created_at": 1797594749
+    },
+    {
+      "gen_id": "gen_evo_138_1797594769",
+      "label": "Gen-138-H (AI_Sim)",
+      "filename": "generation_human_138_65.zip",
+      "rating": 65.46,
+      "origin": "player:AI_Sim",
+      "doctrine_alignment": 92.02,
+      "created_at": 1797594769
     }
   ]
 }
