@@ -1213,15 +1213,6 @@
       "created_at": 1797603877
     },
     {
-      "gen_id": "gen_evo_151_1797603897",
-      "label": "Gen-151-H (AI_Sim)",
-      "filename": "generation_human_151_67.zip",
-      "rating": 66.63,
-      "origin": "player:AI_Sim",
-      "doctrine_alignment": 92.26,
-      "created_at": 1797603897
-    },
-    {
       "gen_id": "gen_evo_151_1797603958",
       "label": "Gen-151-H (AI_Sim)",
       "filename": "generation_human_151_88.zip",
@@ -1256,6 +1247,15 @@
       "origin": "player:AI_Sim",
       "doctrine_alignment": 93.4,
       "created_at": 1797604082
+    },
+    {
+      "gen_id": "gen_evo_151_1797604096",
+      "label": "Gen-151-H (AI_Sim)",
+      "filename": "generation_human_151_67.zip",
+      "rating": 66.77,
+      "origin": "player:AI_Sim",
+      "doctrine_alignment": 92.33,
+      "created_at": 1797604096
     }
   ]
 }
