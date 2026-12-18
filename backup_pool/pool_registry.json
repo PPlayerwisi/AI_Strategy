@@ -1078,24 +1078,6 @@
       "created_at": 1797605141
     },
     {
-      "gen_id": "gen_evo_151_1797605157",
-      "label": "Gen-151-H (AI_Sim)",
-      "filename": "generation_human_151_85.zip",
-      "rating": 84.66,
-      "origin": "player:AI_Sim",
-      "doctrine_alignment": 90.61,
-      "created_at": 1797605157
-    },
-    {
-      "gen_id": "gen_evo_151_1797605223",
-      "label": "Gen-151-H (AI_Sim)",
-      "filename": "generation_human_151_86.zip",
-      "rating": 86.35,
-      "origin": "player:AI_Sim",
-      "doctrine_alignment": 93.42,
-      "created_at": 1797605223
-    },
-    {
       "gen_id": "gen_evo_151_1797605288",
       "label": "Gen-151-H (AI_Sim)",
       "filename": "generation_human_151_86.zip",
@@ -1186,15 +1168,6 @@
       "created_at": 1797605575
     },
     {
-      "gen_id": "gen_evo_151_1797605592",
-      "label": "Gen-151-H (AI_Sim)",
-      "filename": "generation_human_151_76.zip",
-      "rating": 75.68,
-      "origin": "player:AI_Sim",
-      "doctrine_alignment": 91.16,
-      "created_at": 1797605592
-    },
-    {
       "gen_id": "gen_evo_151_1797605606",
       "label": "Gen-151-H (AI_Sim)",
       "filename": "generation_human_151_65.zip",
@@ -1256,6 +1229,33 @@
       "origin": "player:AI_Sim",
       "doctrine_alignment": 93.34,
       "created_at": 1797605787
+    },
+    {
+      "gen_id": "gen_evo_151_1797605805",
+      "label": "Gen-151-H (AI_Sim)",
+      "filename": "generation_human_151_76.zip",
+      "rating": 76.14,
+      "origin": "player:AI_Sim",
+      "doctrine_alignment": 91.53,
+      "created_at": 1797605805
+    },
+    {
+      "gen_id": "gen_evo_151_1797605821",
+      "label": "Gen-151-H (AI_Sim)",
+      "filename": "generation_human_151_84.zip",
+      "rating": 84.25,
+      "origin": "player:AI_Sim",
+      "doctrine_alignment": 91.25,
+      "created_at": 1797605821
+    },
+    {
+      "gen_id": "gen_evo_151_1797605834",
+      "label": "Gen-151-H (AI_Sim)",
+      "filename": "generation_human_151_86.zip",
+      "rating": 86.28,
+      "origin": "player:AI_Sim",
+      "doctrine_alignment": 92.37,
+      "created_at": 1797605834
     }
   ]
 }
