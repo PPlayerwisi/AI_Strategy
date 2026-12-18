@@ -1249,13 +1249,13 @@
       "created_at": 1797601562
     },
     {
-      "gen_id": "gen_evo_151_1797601596",
+      "gen_id": "gen_evo_151_1797601660",
       "label": "Gen-151-H (AI_Sim)",
       "filename": "generation_human_151_84.zip",
-      "rating": 83.58,
+      "rating": 84.02,
       "origin": "player:AI_Sim",
-      "doctrine_alignment": 93.63,
-      "created_at": 1797601596
+      "doctrine_alignment": 93.98,
+      "created_at": 1797601660
     }
   ]
 }
