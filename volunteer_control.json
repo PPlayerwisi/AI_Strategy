@@ -1,0 +1,9 @@
+{
+  "stop": true,
+  "paused": false,
+  "schedule": "idle_only",
+  "cpu_percent": 25,
+  "threads": 3,
+  "training_group": "auto",
+  "updated_at": 1798206920
+}

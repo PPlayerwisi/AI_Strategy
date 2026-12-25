@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title id="page-title">Faction Warfare RTS</title>
+    <link rel="stylesheet" href="/static/style.css?v=11" />
+  </head>
+  <body>
+    <div id="auth-screen">
+      <div class="auth-card">
+        <h2 id="lbl-auth-title">AUTHENTICATION</h2>
+        <p id="lbl-auth-subtitle">Sign in or continue as guest.</p>
+        <input
+          type="text"
+          id="auth-user"
+          class="auth-input"
+          placeholder="Username..."
+        />
+        <input
+          type="password"
+          id="auth-pass"
+          class="auth-input"
+          placeholder="Password..."
+        />
+        <div class="auth-btn-row">
+          <button
+            class="auth-btn"
+            onclick="submitAuth('login')"
+            id="lbl-btn-login"
+          >
+            Log In
+          </button>
+          <button
+            class="auth-btn auth-btn-secondary"
+            onclick="submitAuth('register')"
+            id="lbl-btn-reg"
+          >
+            Register
+          </button>
+        </div>
+        <button
+          class="auth-btn auth-guest-btn"
+          onclick="submitAuth('guest')"
+          id="lbl-btn-guest"
+        >
+          Continue as Guest
+        </button>
+        <div id="auth-error" class="auth-error-msg"></div>
+      </div>
+    </div>
+
+    <div id="app-container" class="mode-menu" style="display: none">
+      <div id="left-pane">
+        <canvas id="board" width="700" height="700"></canvas>
+        <div id="unit-action-dock" class="action-dock hidden"></div>
+      </div>
+
+      <div id="inspector-pane">
+        <div class="inspector-panel-card">
+          <div id="lbl-box-inspector" class="box-title inspector-main-title">
+            OBJECT INSPECTOR
+          </div>
+          <div id="inspector-rich-content" class="inspector-rich-body"></div>
+        </div>
+      </div>
+
+      <div id="right-pane">
+        <div class="box profile-header-box">
+          <div id="lbl-box-profile" class="box-title">COMMANDER PROFILE</div>
+          <div class="profile-bar">
+            <span id="current-user-display" class="profile-username"></span>
+            <div class="profile-actions">
+              <button
+                id="btn-settings"
+                class="btn-top-settings"
+                onclick="openSettingsModal()"
+              >
+                Settings
+              </button>
+              <button
+                id="btn-guide"
+                class="btn-top-guide"
+                onclick="openGuideModal()"
+              >
+                Guide
+              </button>
+              <button
+                id="btn-logout"
+                class="auth-btn-secondary"
+                onclick="logoutUser()"
+              >
+                Logout
+              </button>
+              <button
+                id="btn-lang"
+                class="btn-top-lang"
+                onclick="toggleLanguage()"
+              >
+                UK
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="lobby-panel" class="menu-grid-layout">
+          <div class="box lobby-create-box">
+            <div id="lbl-box-createroom" class="box-title">Create New Room</div>
+            <input
+              type="text"
+              id="room-name-inp"
+              class="auth-input"
+              placeholder="Room Name..."
+            />
+            <input
+              type="password"
+              id="room-pass-inp"
+              class="auth-input"
+              placeholder="Password (optional)..."
+            />
+            <div class="mode-radio-group">
+              <label class="radio-pill"
+                ><input type="radio" name="room-mode" value="2" checked />
+                <span id="lbl-mode-2p">2 Players</span></label
+              >
+              <label class="radio-pill"
+                ><input type="radio" name="room-mode" value="4" />
+                <span id="lbl-mode-4p">4 Players</span></label
+              >
+            </div>
+            <div class="mode-radio-group">
+              <label class="radio-pill"
+                ><input type="radio" name="ai-mode" value="neuroplayer" checked />
+                <span id="lbl-ai-neuro">Neuroplayers (PPO)</span></label
+              >
+              <label class="radio-pill"
+                ><input type="radio" name="ai-mode" value="bot" />
+                <span id="lbl-ai-bot">Heuristic Bot</span></label
+              >
+            </div>
+            <label class="check-row"
+              ><input type="checkbox" id="room-fill-ai" checked />
+              <span id="lbl-fill-ai">Fill empty slots with AI bots</span></label
+            >
+            <button
+              class="btn-act btn-primary-cyan"
+              onclick="createRoom()"
+              id="lbl-btn-createroom"
+            >
+              Create Room
+            </button>
+            <button
+              class="btn-act btn-start-match"
+              onclick="startQuickMatch()"
+              id="btn-play-vs-ai"
+            >
+              Play vs AI
+            </button>
+            <button
+              class="btn-act btn-ai-sim"
+              onclick="startAiSimulation()"
+              id="lbl-btn-quickai"
+            >
+              AI Simulation
+            </button>
+          </div>
+
+          <div class="box lobby-rooms-box">
+            <div id="lbl-box-roomslist" class="box-title">
+              Available Battle Rooms
+            </div>
+            <div id="rooms-list-container" class="rooms-container"></div>
+          </div>
+        </div>
+
+        <div
+          id="room-lobby-panel"
+          class="room-staging-wrapper"
+          style="display: none"
+        >
+          <div class="box staging-box">
+            <div id="room-lobby-title" class="box-title staging-title">
+              Room Lobby
+            </div>
+            <div id="room-slots-container" class="slots-grid-container"></div>
+            <div class="staging-btn-row">
+              <button
+                id="btn-start-game"
+                class="btn-act btn-start-match"
+                style="display: none"
+                onclick="roomAction('start')"
+              >
+                Start Battle
+              </button>
+              <button
+                id="btn-leave-room"
+                class="btn-act btn-leave-match"
+                onclick="roomAction('leave')"
+              >
+                Leave Room
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="game-control-panel" style="display: none">
+          <div id="turn-status-banner" class="turn-banner turn-my"></div>
+
+          <div class="box match-overview-box">
+            <div class="overview-top-row">
+              <div
+                id="lbl-box-telemetry"
+                class="box-title"
+                style="margin-bottom: 0"
+              >
+                ROUND TELEMETRY
+              </div>
+              <div id="telemetry-text" class="match-meta-summary"></div>
+            </div>
+            <div id="gen-live-badge" class="gen-badge"></div>
+            <div id="evo-banner"></div>
+          </div>
+
+          <div id="factions-telemetry-grid" class="factions-grid-4">
+            <div id="f-card-1" class="faction-square f-theme-1"></div>
+            <div id="f-card-2" class="faction-square f-theme-2"></div>
+            <div id="f-card-3" class="faction-square f-theme-3"></div>
+            <div id="f-card-4" class="faction-square f-theme-4"></div>
+          </div>
+
+          <div
+            id="sim-control-box"
+            class="box sim-panel-box"
+            style="display: none"
+          >
+            <div id="lbl-sim-box-title" class="box-title">
+              AI vs AI SIMULATION CONTROL
+            </div>
+            <div id="sim-balance-summary" class="sim-balance-bar"></div>
+            <div class="sim-playback-row">
+              <button
+                id="btn-sim-prev"
+                class="btn-act btn-sim-step"
+                onclick="simAction('prev')"
+              >
+                ⏮ Prev
+              </button>
+              <button
+                id="btn-sim-pause"
+                class="btn-act btn-sim-pause"
+                onclick="simAction('pause_toggle')"
+              >
+                ⏸ Pause
+              </button>
+              <button
+                id="btn-sim-next"
+                class="btn-act btn-sim-step"
+                onclick="simAction('next')"
+              >
+                ⏭ Next
+              </button>
+            </div>
+            <div class="sim-delay-row">
+              <label for="sim-delay-inp" id="lbl-sim-delay"
+                >Step Delay (sec, 0 = instant):</label
+              >
+              <input
+                type="number"
+                id="sim-delay-inp"
+                class="sim-delay-input"
+                min="0"
+                max="10"
+                step="0.1"
+                value="0.5"
+                onchange="updateSimDelay(this.value)"
+                oninput="updateSimDelay(this.value)"
+              />
+            </div>
+            <label class="check-row sim-evo-check">
+              <input
+                type="checkbox"
+                id="sim-skip-evo-chk"
+                onchange="toggleSimSkipEvo(this.checked)"
+              />
+              <span id="lbl-sim-skip-evo"
+                >Start next match immediately (do not wait for model
+                creation)</span
+              >
+            </label>
+            <div class="sim-footer-row">
+              <button
+                id="b-sim-stats"
+                class="btn-act btn-stats"
+                onclick="openStatsModal()"
+              >
+                Statistics
+              </button>
+              <button
+                id="b-sim-stop"
+                class="btn-act btn-surrender"
+                onclick="simAction('stop')"
+              >
+                ⏹ Stop Simulation
+              </button>
+            </div>
+          </div>
+
+          <div id="human-footer-buttons" class="game-footer-buttons">
+            <button
+              id="b-stats"
+              class="btn-act btn-stats"
+              onclick="openStatsModal()"
+            >
+              Statistics
+            </button>
+            <button
+              id="b-end"
+              class="btn-act btn-end"
+              onclick="sendAct('end_turn')"
+            >
+              End Turn
+            </button>
+            <div class="footer-sub-row">
+              <button
+                id="b-surrender"
+                class="btn-act btn-surrender"
+                onclick="confirmSurrender()"
+              >
+                Surrender
+              </button>
+              <button
+                id="b-backlobby"
+                class="btn-act btn-leave-secondary"
+                onclick="roomAction('leave')"
+              >
+                Leave
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-overlay">
+      <div id="modal-card">
+        <div class="modal-header">
+          <span id="lbl-modal-title" class="modal-title"
+            >Efficiency Dynamics</span
+          >
+          <button
+            id="btn-modal-close"
+            onclick="closeStatsModal()"
+            class="btn-close"
+          >
+            Close
+          </button>
+        </div>
+        <div id="stats-summary" class="stats-summary-bar"></div>
+        <canvas id="effChart" height="125"></canvas>
+      </div>
+    </div>
+
+    <div id="guide-overlay">
+      <div id="guide-card">
+        <div class="modal-header">
+          <span id="lbl-guide-title" class="modal-title">Tactical Guide</span>
+          <button
+            id="btn-guide-close"
+            onclick="closeGuideModal()"
+            class="btn-close"
+          >
+            Close
+          </button>
+        </div>
+        <div id="guide-content"></div>
+      </div>
+    </div>
+
+    <div id="settings-overlay">
+      <div id="settings-card">
+        <div class="modal-header">
+          <span id="lbl-settings-title" class="modal-title">Settings</span>
+          <button
+            id="btn-settings-close"
+            onclick="closeSettingsModal()"
+            class="btn-close"
+          >
+            Close
+          </button>
+        </div>
+
+        <div class="settings-section-card">
+          <div class="settings-card-head">
+            <div>
+              <div id="lbl-vt-title" class="settings-card-title">
+                Help develop neuroplayers
+              </div>
+              <div id="lbl-vt-subtitle" class="settings-card-sub">
+                Participate in voluntary training
+              </div>
+            </div>
+            <span id="lbl-vt-badge" class="consent-badge">With consent</span>
+          </div>
+
+          <label class="vt-main-toggle">
+            <input
+              type="checkbox"
+              id="vt-enabled-chk"
+              onchange="onVolunteerToggleChange(this)"
+            />
+            <span id="lbl-vt-enable">Allow using my PC resources</span>
+          </label>
+
+          <div class="settings-divider"></div>
+
+          <div id="vt-controls-wrap" class="vt-controls-wrap">
+            <div id="lbl-vt-when" class="settings-group-label">
+              When to run computations
+            </div>
+            <div class="vt-radio-list">
+              <label class="vt-radio-item">
+                <input
+                  type="radio"
+                  name="vt-schedule"
+                  value="idle_only"
+                  checked
+                  onchange="saveVolunteerSettings()"
+                />
+                <span id="lbl-vt-sched-idle">Only when I am not playing</span>
+              </label>
+              <label class="vt-radio-item">
+                <input
+                  type="radio"
+                  name="vt-schedule"
+                  value="background_limited"
+                  onchange="saveVolunteerSettings()"
+                />
+                <span id="lbl-vt-sched-bg"
+                  >In background mode with limits</span
+                >
+              </label>
+              <label class="vt-radio-item">
+                <input
+                  type="radio"
+                  name="vt-schedule"
+                  value="always"
+                  onchange="saveVolunteerSettings()"
+                />
+                <span id="lbl-vt-sched-always">Allow during gameplay too</span>
+              </label>
+            </div>
+
+            <div id="lbl-vt-cpu-title" class="settings-group-label">
+              Maximum processor usage
+            </div>
+            <div id="vt-cpu-value" class="vt-cpu-big-val">25%</div>
+            <input
+              type="range"
+              id="vt-cpu-slider"
+              class="vt-cpu-slider"
+              min="10"
+              max="90"
+              step="5"
+              value="25"
+              oninput="onVolunteerCpuInput(this.value)"
+              onchange="saveVolunteerSettings()"
+            />
+          </div>
+
+          <div id="vt-runtime-box" class="vt-runtime-box" style="display: none">
+            <div id="vt-runtime-msg" class="vt-status-text"></div>
+            <button
+              id="btn-vt-setup"
+              class="btn-act btn-primary-cyan"
+              style="margin-top: 8px"
+              onclick="setupVolunteerRuntime()"
+            >
+              Prepare local training module (silently)
+            </button>
+          </div>
+
+          <div id="vt-status-bar" class="vt-status-bar"></div>
+        </div>
+
+        <div class="settings-section-card" style="margin-top: 12px">
+          <div class="settings-card-head">
+            <div>
+              <div id="lbl-hub-title" class="settings-card-title">
+                Centralized Neuroplayer Hub (Live Updates)
+              </div>
+              <div id="lbl-hub-subtitle" class="settings-card-sub">
+                Models update automatically without reinstalling the app
+              </div>
+            </div>
+            <span id="hub-models-pill" class="hub-pill">0 / 0</span>
+          </div>
+
+          <div class="hub-form-row">
+            <input
+              type="text"
+              id="hub-repo-inp"
+              class="auth-input"
+              placeholder="GitHub repo (owner/repo) or manifest URL..."
+            />
+          </div>
+          <label class="check-row" style="margin-bottom: 8px">
+            <input type="checkbox" id="hub-autosync-chk" checked />
+            <span id="lbl-hub-autosync"
+              >Automatically fetch latest neuroplayers on launch</span
+            >
+          </label>
+          <div class="hub-btn-row">
+            <button
+              id="btn-hub-save"
+              class="btn-act btn-leave-secondary"
+              onclick="saveHubSettings()"
+            >
+              Save Hub
+            </button>
+            <button
+              id="btn-hub-sync"
+              class="btn-act btn-start-match"
+              onclick="syncHubModelsNow()"
+            >
+              Update Models Now
+            </button>
+          </div>
+          <div id="hub-status-bar" class="vt-status-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="consent-overlay">
+      <div id="consent-card">
+        <div class="modal-header">
+          <span id="lbl-consent-title" class="modal-title"
+            >Voluntary PC Training Consent</span
+          >
+        </div>
+        <div id="consent-body-text" class="consent-body"></div>
+        <div class="consent-actions">
+          <button
+            id="btn-consent-decline"
+            class="btn-act btn-leave-secondary"
+            onclick="declineVolunteerConsent()"
+          >
+            Decline
+          </button>
+          <button
+            id="btn-consent-accept"
+            class="btn-act btn-start-match"
+            onclick="confirmVolunteerConsent()"
+          >
+            Agree & Enable
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/game.js?v=11"></script>
+  </body>
+</html>

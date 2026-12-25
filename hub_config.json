@@ -1,0 +1,9 @@
+{
+  "manifest_url": "https://raw.githubusercontent.com/PPlayerwisi/ai-strategy-models/models-hub/runtime_manifest.json",
+  "github_repo": "PPlayerwisi/ai-strategy-models",
+  "github_branch": "models-hub",
+  "auto_sync": true,
+  "sync_interval_minutes": 15,
+  "publish_enabled": false,
+  "proxy_url": "https://ai-strategy-models.onrender.com"
+}

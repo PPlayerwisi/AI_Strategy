@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Strategy — Neuroplayer Dashboard</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--panel2:#17223a;--line:#273653;--muted:#94a3b8;--text:#e8eef8;--accent:#6ea8fe;--green:#42c995;--amber:#f6bd60;--red:#f07878}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 10% -10%,#183052 0%,transparent 60%),var(--bg);color:var(--text);font:14px/1.5 Segoe UI,Inter,Arial,sans-serif}
+    .wrap{max-width:1420px;margin:0 auto;padding:28px 24px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:14px}.mark{height:44px;width:44px;border-radius:13px;background:linear-gradient(135deg,#5e9cff,#8f70ee);display:grid;place-items:center;font-size:21px;font-weight:800;color:#071126;box-shadow:0 10px 30px #396fd044}.eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}.title{font-size:25px;font-weight:750;letter-spacing:-.03em}.sub{color:var(--muted);font-size:13px}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#142038;border-radius:999px;padding:7px 11px;color:#c5d4e8;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:#8494aa}.dot.live{background:var(--green);box-shadow:0 0 0 4px #42c99520}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.card{background:linear-gradient(180deg,#141e33,#10182a);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 14px 40px #00000018}.metric-label{color:var(--muted);font-size:12px}.metric-value{font-size:28px;font-weight:750;letter-spacing:-.04em;margin-top:5px}.metric-foot{font-size:11px;color:#71839f;margin-top:2px}.layout{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:16px;align-items:start}.section-title{font-size:15px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}.controls{position:sticky;top:14px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:#b4c2d6;margin-bottom:6px}.field input,.field select{width:100%;background:#0d1628;border:1px solid #30415f;border-radius:9px;color:var(--text);padding:10px 11px;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #6ea8fe20}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btns{display:flex;gap:9px;margin-top:18px}.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:700;font-size:13px;cursor:pointer;transition:.15s}.btn:disabled{opacity:.42;cursor:not-allowed}.primary{background:linear-gradient(135deg,#6da7ff,#8c82f5);color:#081327;flex:1}.stop{background:#49232e;color:#ffb8bd;border:1px solid #7a3542}.hint{margin-top:12px;color:var(--muted);font-size:11px}.statusline{display:flex;gap:9px;align-items:center;color:#c9d8ea;font-weight:600;font-size:13px}.phase{color:var(--accent);font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.08em}.progress-track{height:9px;background:#0a1221;border-radius:999px;overflow:hidden;border:1px solid #273653;margin:13px 0 7px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#55c7a1,#6ea8fe);border-radius:999px;transition:width .3s}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.current-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.mini{background:#0e1729;border:1px solid #263650;border-radius:10px;padding:10px}.mini b{display:block;font-size:16px}.mini span{font-size:10px;color:var(--muted)}.rightcol{display:grid;gap:16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th{text-align:left;color:#8394af;font-size:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding:10px 9px;border-bottom:1px solid var(--line)}td{padding:12px 9px;border-bottom:1px solid #202e47;font-size:12px;white-space:nowrap}tr:last-child td{border-bottom:0}.agent{display:flex;gap:10px;align-items:center}.avatar{width:31px;height:31px;border-radius:9px;background:#213654;color:#a9caff;display:grid;place-items:center;font-weight:800}.agent-name{font-weight:700}.agent-id{font-size:10px;color:#7587a3}.rating{font-weight:750;font-variant-numeric:tabular-nums}.tag{display:inline-block;border-radius:999px;padding:3px 7px;font-size:10px;background:#1a2b46;color:#b7c8e0;margin-right:3px}.state{display:inline-block;padding:4px 8px;border-radius:99px;font-size:10px;font-weight:700}.good{background:#14372f;color:#69e0b2}.warn{background:#3c3020;color:#f6c978}.bad{background:#3c202b;color:#ff9ca7}.neutral{background:#1d2b40;color:#b7c5d8}.chart{height:175px;display:flex;align-items:end;gap:9px;padding:12px 5px 0;border-bottom:1px solid #31415e}.bar-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;min-width:20px}.bar{width:min(42px,75%);border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#78b4ff,#6d75e8);min-height:3px}.bar-label{font-size:10px;color:#9aabc4}.bar-val{font-size:10px;color:#d4dfef;font-variant-numeric:tabular-nums}.logs{background:#080f1c;border:1px solid #24324b;border-radius:10px;padding:11px;height:170px;overflow:auto;font:11px/1.6 Consolas,monospace;color:#9eb0ca;white-space:pre-wrap}.footer{margin-top:16px;color:#697b97;font-size:11px;text-align:center}.notice{border-left:3px solid var(--amber);background:#211d18;color:#d5c19b;padding:10px 12px;border-radius:0 9px 9px 0;font-size:11px;margin-top:12px}.hidden{display:none!important}
+    @media(max-width:980px){.layout{grid-template-columns:1fr}.controls{position:static}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.wrap{padding:18px 12px 34px}.top{align-items:flex-start;flex-direction:column}.grid{gap:9px}.card{padding:13px}.metric-value{font-size:24px}.current-grid{grid-template-columns:1fr 1fr}}
+  .group-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.group-tools select,.group-tools button{background:#111c30;color:#e8efff;border:1px solid var(--line);border-radius:8px;padding:9px}.agent-check{width:18px;height:18px;accent-color:#7b8cff}.map-grid{display:grid;grid-template-columns:repeat(4,minmax(90px,1fr));gap:8px}.map-stat{background:#0d1729;border:1px solid var(--line);padding:10px;border-radius:9px;font-size:12px}.small-btn{cursor:pointer}.muted{color:var(--muted);font-size:12px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">N</div><div><div class="eyebrow">AI Strategy / Training System</div><div class="title">Neuroplayer Dashboard</div><div class="sub">Керування популяцією та моніторинг PPO-навчання</div></div></div>
+    <div class="pill"><span id="liveDot" class="dot"></span><span id="topStatus">Очікує запуску</span></div>
+  </header>
+  <section class="grid">
+    <div class="card"><div class="metric-label">Нейрогравців у реєстрі</div><div class="metric-value" id="metricAgents">—</div><div class="metric-foot" id="metricAgentsFoot">активні профілі з checkpoint</div></div>
+    <div class="card"><div class="metric-label">Зіграно матчів</div><div class="metric-value" id="metricGames">—</div><div class="metric-foot">матчі 1v1 і 4 гравців · Elo лише 1v1</div></div>
+    <div class="card"><div class="metric-label">Успішні кандидати</div><div class="metric-value" id="metricPromoted">—</div><div class="metric-foot">пройшли regression gate</div></div>
+    <div class="card"><div class="metric-label">Відхилені кандидати</div><div class="metric-value" id="metricRejected">—</div><div class="metric-foot">incumbent checkpoint збережено</div></div>
+  </section>
+  <main class="layout">
+    <aside class="card controls">
+      <div class="section-title">Підготовка системи</div>
+      <div class="hint">Створює до 50 профілів: 30 для 1v1 та 20 для 4 гравців. Після першого навчання режим нейрогравця блокується — переносити його в іншу групу не можна.</div>
+      <button class="btn primary" style="width:100%;margin:8px 0" id="prepareBtn" onclick="preparePopulation()">Підготувати популяцію 30 / 20</button>
+      <div class="section-title" style="margin-top:16px">Банк карт</div>
+      <div class="muted" id="mapStatus">Перевірка карт…</div>
+      <div class="map-grid" id="mapCounts"></div>
+      <div class="two">
+        <div class="field"><label for="mapTrain">Train</label><input id="mapTrain" type="number" min="0" max="5000" value="300"></div>
+        <div class="field"><label for="mapValidation">Validation</label><input id="mapValidation" type="number" min="0" max="5000" value="60"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="mapEvaluation">Evaluation</label><input id="mapEvaluation" type="number" min="0" max="5000" value="100"></div>
+        <div class="field"><label for="mapChallenge">Challenge</label><input id="mapChallenge" type="number" min="0" max="5000" value="60"></div>
+      </div>
+      <button class="btn" style="width:100%;margin:8px 0" id="mapsBtn" onclick="generateMaps()">Створити відсутні карти</button>
+      <div class="hint">Цілі застосовуються окремо до 1v1 та 4-player. Існуючі карти не видаляються.</div>
+      <div style="height:1px;background:var(--line);margin:19px 0"></div>
+      <div class="section-title">Параметри запуску <span class="phase">PPO</span></div>
+      <div class="field"><label for="group">Навчальна група</label><select id="group" onchange="filterAgents()"><option value="1v1">1v1 — 30 профілів</option><option value="4p">4 гравці — 20 профілів</option></select></div>
+      <div class="muted" id="selectionSummary">Вибрано 0 профілів</div>
+      <div class="field"><label for="stage">Етап навчання</label><select id="stage" onchange="applyStage()"><option value="smoke">Перевірочний — 1 × 2048</option><option value="foundation">Початковий — 5 × 2048</option><option value="main">Основний — 10 × 4096</option><option value="deep">Поглиблений — 10 × 8192</option><option value="custom">Власні параметри</option></select></div>
+      <div class="two"><div class="field"><label for="updates">Цикли</label><input id="updates" type="number" min="1" max="100" value="1"></div>
+        <div class="field"><label for="steps">Кроки rollout на профіль</label><input id="steps" type="number" min="128" max="65536" step="128" value="2048"></div>
+      </div>
+      <div class="hint">Формат матчу визначається вибраною групою. Супротивники беруться лише з цієї ж групи.</div>
+      <div class="btns"><button class="btn primary" id="startBtn" onclick="startTraining()">▶ Запустити навчання</button><button class="btn stop" id="stopBtn" onclick="stopTraining()" disabled>Зупинити</button></div>
+      <div class="hint">Перед стартом панель перевіряє наявність train- та evaluation-карт. Навчаються лише позначені профілі; їхні супротивники беруться з тієї самої групи.</div>
+      <div class="notice">Безпечна зупинка завершує поточного нейрогравця: PPO update, запис checkpoint і перевірка кандидата. Процес не буде примусово перервано посеред запису.</div>
+      <div style="height:1px;background:var(--line);margin:19px 0"></div>
+      <div class="section-title">Поточний прогрес</div>
+      <div class="statusline"><span id="phaseLabel" class="phase">IDLE</span><span id="progressMessage">Готово до запуску</span></div>
+      <div class="progress-track"><div class="progress-fill" id="profileProgress"></div></div>
+      <div class="progress-meta"><span id="stepText">0 / 0 кроків</span><span id="stepPct">0%</span></div>
+      <div class="current-grid">
+        <div class="mini"><b id="currentAgent">—</b><span>поточний профіль</span></div>
+        <div class="mini"><b id="profileCount">—</b><span>профілів завершено</span></div>
+        <div class="mini"><b id="matchCount">—</b><span>матчів у rollout</span></div>
+      </div>
+    </aside>
+    <section class="rightcol">
+      <div class="card">
+        <div class="section-title">Популяція нейрогравців <span class="sub" id="populationCaption">з реєстру selfplay_pool</span></div>
+        <div class="group-tools"><button class="small-btn" onclick="selectVisible(true)">Вибрати групу</button><button class="small-btn" onclick="selectVisible(false)">Зняти вибір</button><button class="small-btn" onclick="assignSelected('1v1')">Призначити 1v1</button><button class="small-btn" onclick="assignSelected('4p')">Призначити 4 гравці</button><button class="small-btn" onclick="assignSelected('unassigned')">Зняти призначення</button></div><div class="hint">Використовуй список «Навчальна група» для перегляду профілів. Кнопки призначення працюють лише для профілів без історії навчання; навчені моделі назавжди залишаються у своєму режимі.</div>
+        <div class="table-wrap"><table><thead><tr><th>Вибір</th><th>Нейрогравець</th><th>Рейтинг 1v1</th><th>W / L</th><th>Updates</th><th>Checkpoint</th><th>Перевірка кандидата</th><th>Policy loss</th></tr></thead><tbody id="agentRows"><tr><td colspan="7" class="sub">Завантаження реєстру…</td></tr></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="section-title">Дослідницький рейтинг 1v1 <span class="sub">матчі на чотирьох не змінюють Elo</span></div>
+        <div class="chart" id="ratingChart"></div>
+      </div>
+      <div class="card">
+        <div class="section-title">Журнал подій <span class="sub">поточний та останній запуск</span></div>
+        <div class="logs" id="logBox">Журнал ще порожній.</div>
+      </div>
+    </section>
+  </main>
+  <div class="footer">Локальна панель · 127.0.0.1 · Нові custom-PPO нейрогравці не змінюють legacy PvE/PvP вебсервер автоматично.</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => n == null ? '—' : Number(n).toFixed(1);
+const phaseNames = {idle:'Очікування',starting:'Запуск',bootstrap:'Підготовка популяції',bootstrap_complete:'Популяція готова',loading:'Завантаження моделі',rollout:'Збір PPO rollout',ppo_update:'Оновлення PPO',saving_candidate:'Збереження кандидата',validation:'Перевірка кандидата',completed:'Завершено',stopped:'Зупинено',failed:'Помилка',training:'Навчання'};
+let lastState = null;
+const selectedSet = new Set();
+function badge(status,promoted){
+  if(promoted===true || status==='passed') return '<span class="state good">Просунуто</span>';
+  if(promoted===false || status==='rejected') return '<span class="state bad">Відхилено</span>';
+  if(status==='unverified') return '<span class="state warn">Не перевірено</span>';
+  return '<span class="state neutral">'+(status||'—')+'</span>';
+}
+function drawAgents(agents){
+  const visible=agents.filter(a=>(a.training_group||'unassigned')=== $('group').value);
+  const rows = visible.map(a=>{
+    const initials=(a.name||'?').slice(0,1).toUpperCase();
+    const rate=a.validation_win_rate==null?'—':(100*Number(a.validation_win_rate)).toFixed(0)+'% / '+a.validation_games;
+    const validation=badge(a.validation_status,a.validation_promoted);
+    const checkpoint=a.checkpoint_exists?`v${a.checkpoint_version}`:'<span class="state bad">Немає</span>';
+    const tags=(a.style_tags||[]).filter(x=>!['population','learnable'].includes(x)).map(x=>`<span class="tag">${x}</span>`).join('')+(a.mode_locked?'<span class="tag">режим закріплено</span>':'');
+    return `<tr><td><input class="agent-check" type="checkbox" data-agent="${a.agent_id}" ${selectedSet.has(a.agent_id)?'checked':''} onchange="toggleSelected('${a.agent_id}',this.checked)"></td><td><div class="agent"><div class="avatar">${initials}</div><div><div class="agent-name">${a.name}</div><div class="agent-id">${a.agent_id} ${tags}</div></div></div></td><td class="rating">${a.rating_scope==='1v1'?fmt(a.rating):'Не оцінюється'}</td><td>${a.wins} / ${a.losses}</td><td>${a.training_updates}</td><td>${checkpoint}</td><td>${validation}<div class="sub" style="font-size:10px;margin-top:3px">${rate}</div></td><td>${a.policy_loss==null?'—':Number(a.policy_loss).toFixed(4)}</td></tr>`;
+  }).join('');
+  $('agentRows').innerHTML=rows||'<tr><td colspan="8" class="sub">У цій групі поки немає профілів.</td></tr>';
+  $('populationCaption').textContent=`${visible.length} профілів у групі`;
+  updateSelectionCount();
+  const chart=visible.filter(a=>a.rating_scope==='1v1' && a.rating!=null).slice().sort((a,b)=>b.rating-a.rating).slice(0,12);
+  if($('group').value==='4p'){
+    $('ratingChart').innerHTML='<div class="sub">У режимі на чотирьох рейтинг Elo не використовується. Тут зберігаються результати, перемоги, поразки та метрики навчання.</div>';
+  } else {
+    const min=Math.min(1000,...chart.map(a=>a.rating)), max=Math.max(1400,...chart.map(a=>a.rating));
+    $('ratingChart').innerHTML=chart.map(a=>{const h=12+((a.rating-min)/(max-min||1))*118;return `<div class="bar-col"><div class="bar-val">${Math.round(a.rating)}</div><div class="bar" style="height:${h}px"></div><div class="bar-label">${a.name}</div></div>`}).join('')||'<div class="sub">Ще немає рейтингових матчів 1v1.</div>';
+  }
+}
+function render(data){
+  lastState=data; const s=data.summary||{}, p=data.progress||{};
+  renderMaps(data.map_counts||{},data.map_status||{});
+  $('metricAgents').textContent=`${s.active_agents||0} / ${s.agents||0}`;
+  $('metricGames').textContent=s.total_games??0;
+  $('metricPromoted').textContent=s.promoted_candidates??0;
+  $('metricRejected').textContent=s.rejected_candidates??0;
+  $('metricAgentsFoot').textContent=`активні з checkpoint · всього ${s.agents||0}`;
+  drawAgents(data.agents||[]);
+  const running=!!data.running;
+  $('liveDot').className='dot'+(running?' live':'');
+  $('topStatus').textContent=running?'Навчання виконується':(phaseNames[p.status]||phaseNames[p.phase]||'Очікує запуску');
+  $('startBtn').disabled=running;
+  $('stopBtn').disabled=!running;
+  $('phaseLabel').textContent=(phaseNames[p.phase]||p.phase||'Очікування').toUpperCase();
+  $('progressMessage').textContent=p.message||phaseNames[p.phase]||'Готово до запуску';
+  const validating=p.phase==='validation' && Number(p.validation_games_total||0)>0;
+  const step=Number(p.step||0), total=Number(p.steps_total||p.step||0);
+  const validationDone=Number(p.validation_game_completed||0), validationTotal=Number(p.validation_games_total||0);
+  const pct=validating?Math.max(0,Math.min(100,100*validationDone/validationTotal)):(total?Math.max(0,Math.min(100,100*step/total)):0);
+  $('profileProgress').style.width=pct+'%';
+  $('stepText').textContent=validating?`Перевірка: ${validationDone} / ${validationTotal} матчів`:`${step.toLocaleString('uk-UA')} / ${total.toLocaleString('uk-UA')} кроків`;
+  $('stepPct').textContent=pct.toFixed(0)+'%';
+  $('currentAgent').textContent=p.agent_name||'—';
+  const done=Number(p.completed_profiles||0), all=Number(p.profiles_total||0), updates=Number(p.updates_total||1);
+  $('profileCount').textContent=all?`${done} / ${all*updates}`:'—';
+  $('matchCount').textContent=p.completed_matches??'—';
+  $('logBox').textContent=(data.logs||[]).join('\n')||'Журнал ще порожній.';
+  $('logBox').scrollTop=$('logBox').scrollHeight;
+}
+async function refresh(){try{const r=await fetch('/api/state',{cache:'no-store'});render(await r.json())}catch(e){$('topStatus').textContent='Немає з’єднання з панеллю'}}
+function selectedIds(){return [...document.querySelectorAll('.agent-check:checked')].map(x=>x.dataset.agent)}
+function toggleSelected(id,on){if(on)selectedSet.add(id);else selectedSet.delete(id);updateSelectionCount()}
+function updateSelectionCount(){const visible=[...document.querySelectorAll('.agent-check')].map(x=>x.dataset.agent);const n=visible.filter(id=>selectedSet.has(id)).length;$('selectionSummary').textContent=`Вибрано ${n} профілів у групі ${$('group').value}`;}
+function filterAgents(){if(lastState)drawAgents(lastState.agents||[])}
+function selectVisible(on){document.querySelectorAll('.agent-check').forEach(x=>{x.checked=on;if(on)selectedSet.add(x.dataset.agent);else selectedSet.delete(x.dataset.agent)});updateSelectionCount()}
+function applyStage(){const v=$('stage').value;const presets={smoke:[1,2048],foundation:[5,2048],main:[10,4096],deep:[10,8192]};if(presets[v]){$('updates').value=presets[v][0];$('steps').value=presets[v][1]}}
+async function preparePopulation(){if(!confirm('Створити відсутні профілі до 50 та розподілити 30/20? Наявні checkpoint-и не перезаписуються.'))return;const b=$('prepareBtn');b.disabled=true;try{const r=await fetch('/api/population/prepare',{method:'POST'});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Помилка підготовки');alert(`Популяцію підготовлено: ${JSON.stringify(d.groups)}`);await refresh()}catch(e){alert(e.message)}finally{b.disabled=false}}
+async function assignSelected(group){const ids=selectedIds();if(!ids.length){alert('Спочатку вибери профілі прапорцями.');return}try{const r=await fetch('/api/population/assign',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent_ids:ids,group})});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Помилка призначення');await refresh()}catch(e){alert(e.message)}}
+function renderMaps(counts,status){$('mapStatus').textContent=status.message||'Стан банку карт';$('mapsBtn').disabled=status.status==='running';const labels={train:'Train',validation:'Validation',evaluation:'Evaluation',challenge:'Challenge'};$('mapCounts').innerHTML=[2,4].map(p=>`<div class="map-stat"><b>${p} гравці</b><br>${Object.keys(labels).map(k=>`${labels[k]}: ${(counts[String(p)]||{})[k]||0}`).join('<br>')}</div>`).join('')}
+async function generateMaps(){if(!confirm('Створити відсутні карти для обох режимів? Існуючі карти залишаться без змін.'))return;try{const r=await fetch('/api/maps/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({targets:{train:Number($('mapTrain').value),validation:Number($('mapValidation').value),evaluation:Number($('mapEvaluation').value),challenge:Number($('mapChallenge').value)},sizes:[14,18,22,26]})});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Помилка генерації');alert(d.message);await refresh()}catch(e){alert(e.message)}}
+async function startTraining(){
+  const players=$('group').value==='1v1'?2:4;
+  const payload={updates:Number($('updates').value),steps:Number($('steps').value),players,group:$('group').value,agent_ids:selectedIds()};
+  $('startBtn').disabled=true;
+  try{const r=await fetch('/api/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Не вдалося запустити навчання');await refresh()}catch(e){alert(e.message);$('startBtn').disabled=false}
+}
+async function stopTraining(){
+  if(!confirm('Попросити безпечну зупинку після завершення поточного нейрогравця?'))return;
+  $('stopBtn').disabled=true;
+  try{const r=await fetch('/api/stop',{method:'POST'});const d=await r.json();if(!r.ok)throw new Error(d.detail||'Не вдалося зупинити');alert(d.message);await refresh()}catch(e){alert(e.message);$('stopBtn').disabled=false}
+}
+refresh();setInterval(refresh,1000);
+</script>
+</body>
+</html>

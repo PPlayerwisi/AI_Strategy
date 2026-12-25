@@ -1,0 +1,23 @@
+{
+  "Commander_988": {
+    "matches_played": 4,
+    "f1_wins": 2,
+    "f2_wins": 2,
+    "step_delay": 0.5,
+    "rating_scope": "1v1"
+  },
+  "_global": {
+    "matches_played": 8,
+    "f1_wins": 5,
+    "f2_wins": 3,
+    "step_delay": 0.5,
+    "rating_scope": "1v1"
+  },
+  "Commander_698": {
+    "matches_played": 8,
+    "f1_wins": 5,
+    "f2_wins": 3,
+    "step_delay": 0.5,
+    "rating_scope": "1v1"
+  }
+}

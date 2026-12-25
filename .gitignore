@@ -1,0 +1,45 @@
+__pycache__/
+*.pyc
+*.png
+
+selfplay_pool/*.npz
+
+selfplay_pool/*.zip
+
+!selfplay_pool/generation_100.zip
+!selfplay_pool/generation_human_101_45.zip
+# Local training dashboard runtime state
+selfplay_pool/neuroplayers/dashboard_status.json
+selfplay_pool/neuroplayers/dashboard_status.json.tmp
+selfplay_pool/neuroplayers/dashboard_stop.request
+selfplay_pool/neuroplayers/dashboard_training.log
+
+# Mutable AI population and generated training artifacts (keep out of Git)
+selfplay_pool/neuroplayers/checkpoints/
+selfplay_pool/neuroplayers/registry.json
+selfplay_pool/neuroplayers/.registry.lock
+selfplay_pool/neuroplayers/initial_policy.json
+selfplay_pool/neuroplayers/*.tmp
+selfplay_pool/neuroplayers/.*.tmp
+
+# Generated map banks and their runtime manifest
+map_repository/
+
+# Human telemetry is training data, not source code
+human_telemetry.npz
+
+# Local Windows desktop build outputs (.venv is developer-only)
+.build-venv/
+build/
+dist/
+desktop/Output/
+desktop/WebView2Bootstrapper.exe
+
+# Extra local runtime & venv
+.venv/
+models_cache/
+trainer_env/
+WebView2/
+*.log
+*.lock
+.env

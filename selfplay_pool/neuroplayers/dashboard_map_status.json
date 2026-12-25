@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "message": "Банк карт готовий. Створено 588 нових карт.",
+  "generated": 588,
+  "counts": {
+    "2": {
+      "challenge": 60,
+      "evaluation": 100,
+      "train": 300,
+      "validation": 60
+    },
+    "4": {
+      "challenge": 60,
+      "evaluation": 100,
+      "train": 300,
+      "validation": 60
+    }
+  },
+  "updated_at": 1797704149
+}
